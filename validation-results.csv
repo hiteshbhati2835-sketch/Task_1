@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,24 product cards render; count shows 24 of 24,PENDING: run in browser and record actual result,NOT RUN,evidence/T01-normal.png
+T02,Missing or empty input,Header-only CSV displays an empty catalog state; no crash,PENDING: run in browser and record actual result,NOT RUN,evidence/T02-empty.png
+T03,Constraint violation,Negative stock or price is rejected; products are not rendered,PENDING: run in browser and record actual result,NOT RUN,evidence/T03-invalid.png

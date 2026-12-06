@@ -1,0 +1,10 @@
+import { parseCSV, validateProducts } from './catalog-core.js';
+import assert from 'node:assert/strict';
+const csv = 'product_id,name,category,price,stock\nP1,Sample,Office,10,2\n';
+const rows = parseCSV(csv);
+assert.equal(rows.length, 1);
+assert.equal(validateProducts(rows).valid, true);
+assert.equal(validateProducts([]).empty, true);
+assert.equal(validateProducts([{product_id:'P1',name:'X',category:'Office',price:'-1',stock:'2'}]).valid, false);
+assert.equal(validateProducts([{product_id:'P1',name:'X',category:'Office',price:'1',stock:'-2'}]).valid, false);
+console.log('Core checks passed: CSV parse, normal record, empty input, negative price, negative stock.');
